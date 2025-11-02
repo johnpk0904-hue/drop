@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>메종 루크스 — 온라인 부티크</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="logo">Maison<br><span class="logo-sub">Collection</span></div>
+        <div class="tag">시간이 지나도 변치 않는 품격</div>
+      </div>
+      <nav class="nav">
+        <a href="#" id="homeBtn">홈</a>
+        <a href="#" id="newBtn">신상품</a>
+        <a href="#">브랜드 소개</a>
+        <button id="openCart" class="cart-btn">👜 장바구니 <span id="cartCount" class="cart-count">0</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <article class="hero-card">
+          <div class="eyebrow">한정판</div>
+          <h1>The Heritage Collection — Fall/Winter 2025</h1>
+          <p class="lead">최고급 소재로 완성된 수공예 아이템. 전 세계 무료 배송과 간편한 반품 서비스를 제공합니다.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" id="heroShop">상품 보기</button>
+            <button class="btn btn-ghost" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">자세히 보기</button>
+          </div>
+        </article>
+      </section>
+
+      <section id="products">
+        <div class="section-header">
+          <h2>추천 상품</h2>
+          <div class="subtext">당신을 위한 특별한 선택</div>
+        </div>
+        <div class="grid" id="productGrid"></div>
+      </section>
+
+      <section id="about">
+        <h3>메종 루크스 소개</h3>
+        <p>메종 루크스는 뭐시기 뭐시기</p>
+      </section>
+    </main>
+
+    <div class="drawer" id="cartDrawer" aria-hidden="true">
+      <h3>장바구니</h3>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary">
+        <div>총 금액</div>
+        <div id="cartTotal">₩0</div>
+      </div>
+      <div class="cart-actions">
+        <button class="btn btn-ghost" id="closeCart">계속 쇼핑하기</button>
+        <button class="btn btn-primary" id="checkoutBtn">결제하기</button>
+      </div>
+    </div>
+
+    <footer>
+      © 메종 루크스 · 품격을 담은 디자인
+    </footer>
+  </div>
+
+  <div id="paymentModal" class="qr-modal" aria-hidden="true">
+    <div class="qr-backdrop" id="pmBackdrop"></div>
+    <div class="qr-box">
+      <button class="qr-close" id="pmClose">✕</button>
+      <h3>계좌 이체 결제</h3>
+      <p style="color:#555;">입금 계좌: <strong>카카오뱅크 7777-02-7609163</strong></p>
+      <p style="font-size:14px;color:#999;">(예금주: 박준수)</p>
+
+      <form id="paymentForm">
+        <label>이름<input type="text" name="entry.1370334034" required /></label>
+        <label>전화번호<input type="tel" name="entry.367871240" required placeholder="010-1234-5678" /></label>
+        <label>주소<textarea name="entry.527239213" required placeholder="도로명 주소를 입력하세요"></textarea></label>
+        <input type="hidden" name="entry.2049491400" id="productsInput" />
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px;">결제 정보 제출</button>
+      </form>
+
+      <p id="submitMsg" class="hidden" style="margin-top:10px;color:green;">결제 정보가 제출되었습니다. 입금 확인 후 배송이 진행됩니다.</p>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
